@@ -2,7 +2,6 @@ import gleam/dict
 import gleam/int
 import gleam/io
 import gleam/list
-import gleam/result
 import gleam/set
 import gleam/string
 import simplifile as file
@@ -67,27 +66,25 @@ pub fn main() {
 
   let timelines =
     splitters_map
-    |> list.fold(dict.new() |> dict.insert(0, start), fn(timelines, splitters) {
-      // echo #(timelines, splitters)
-      timelines
-      |> dict.fold(timelines, fn(timelines, timeline, beam) {
-        case splitters |> set.contains(beam) {
-          False -> timelines
-          True -> {
-            timelines
-            |> dict.delete(timeline)
-            |> dict.insert(
-              int.random(100_000_000_000_000_000_000_000),
-              beam - 1,
-            )
-            |> dict.insert(
-              int.random(100_000_000_000_000_000_000_000),
-              beam + 1,
-            )
+    |> list.index_fold(
+      dict.new() |> dict.insert("", start),
+      fn(timelines, splitters, i) {
+        echo i
+        // echo #(timelines, splitters)
+        timelines
+        |> dict.fold(timelines, fn(timelines, timeline, beam) {
+          case splitters |> set.contains(beam) {
+            False -> timelines
+            True -> {
+              timelines
+              |> dict.delete(timeline)
+              |> dict.insert(timeline <> "-", beam - 1)
+              |> dict.insert(timeline <> "+", beam + 1)
+            }
           }
-        }
-      })
-    })
+        })
+      },
+    )
   echo timelines
   timelines
   |> dict.size
