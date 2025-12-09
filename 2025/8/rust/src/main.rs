@@ -65,6 +65,7 @@ fn main() {
     }
     circuits.sort_by(|a, b| a.len().cmp(&b.len()));
     circuits.reverse();
+    println!("{:?}", circuits);
     let res = circuits.iter().take(3).fold(1, |acc, l| acc * l.len());
     println!("{res}");
 }

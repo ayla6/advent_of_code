@@ -44,6 +44,7 @@ pub fn main() {
       Pos(x, y, z)
     })
   let box_set = set.from_list(boxes)
+  let connections = boxes |> list.map()
   let result =
     boxes
     |> list.fold(set.new(), fn(circuits, box) {
