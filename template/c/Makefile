@@ -1,4 +1,4 @@
-FLAGS := "-std=c23"
+FLAGS := "-std=c23 -O3"
 
 all:
 	mkdir -p build
