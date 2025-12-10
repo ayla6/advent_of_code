@@ -25,6 +25,7 @@ pkgs.mkShellNoCC {
     rust-analyzer
 
     clang
+    gnumake
 
     hyperfine
     fish
